@@ -1,71 +1,86 @@
-// #include <bits/stdc++.h>
+// #include <iostream>
+// #include <unordered_set>
+// #include <vector>
+
 // using namespace std;
-// class Solution {
-// public:
-//     bool canPlaceFlowers(vector<int>& flowerbed, int n) {
 
+// bool twoSumOptimized(const vector<int>& arr, int target) {
+//     unordered_set<int> seen;
 
-//         int size = flowerbed.size();
-//         for (int i = 0; i < size; i++)
-//         {
-            
-//                 if(flowerbed[i]==0){
-//                     int l = (i==0) ? 0 :flowerbed[i-1];
-//                     int r = (i == size - 1)?0 :flowerbed[i+1];
+//     for (int x : arr) {
+//         int complement = target - x;
 
-//                     if(l ==0 && r==0){
-//                         flowerbed[i] ==1 ;
-//                         n--;
-//                         if(n == 0){ return true;}
-//                     }
-//                 }
+//         if (seen.find(complement) != seen.end()) {
+//             return true;
 //         }
-//         return n<=0;
+
+//         seen.insert(x);
 //     }
-       
-// };
+
+//     return false;
+// }
+
 // int main() {
-//     vector<int> flowerbed = {1,0,0,0,0,1};
-//     int n = 2;
+//     vector<int> arr = {4,5,5,6};
+//     int target = 10;
 
-//     Solution obj;
-//     bool result = obj.canPlaceFlowers(flowerbed, n);
+//     if (twoSumOptimized(arr, target)) {
+//         cout << "Two numbers with the target sum exist." << endl;
+//     } else {
+//         cout << "No two numbers with the target sum exist." << endl;
+//     }
 
-//     cout << result << endl;   // 1 = true, 0 = false
 //     return 0;
 // }
-    
-#include <bits/stdc++.h>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include<iostream> 
 using namespace std;
+int main(){
 
-class Solution {
-public:
-    bool canPlaceFlowers(vector<int>& flowerbed, int n) {
-        int size = flowerbed.size();
 
-        for (int i = 0; i < size; i++) {
-            if (flowerbed[i] == 0) {
-                int left = (i == 0) ? 0 : flowerbed[i - 1];
-                int right = (i == size - 1) ? 0 : flowerbed[i + 1];
 
-                if (left == 0 && right == 0) {
-                    flowerbed[i] = 1;
-                    n--;
-                    if (n == 0) return true;
-                }
-            }
-        }
-        return n <= 0;
+
+    int arr[10];
+    for(int i=0;i<10;i++){
+        cin>>arr[i];
     }
-};
 
-int main() {
-    vector<int> flowerbed = {1, 0, 0, 0,0, 1};
-    int n = 2;
-
-    Solution obj;
-    bool result = obj.canPlaceFlowers(flowerbed, n);
-
-    cout << result << endl;   // 1 = true, 0 = false
+    int max = INT16_MIN;
+    int secm = 0;
+    for (int i = 0; i < 10; i++)
+    {
+        if (arr[i] > max ){
+            secm = max;
+            max = arr[i];
+                   
+                }
+                // else if(arr[i] < max && arr[i]>secm){
+                //     secm = arr[i];
+                // }
+        
+    }
+    cout<<"this is  :-"<<secm;
+    
     return 0;
+
 }
